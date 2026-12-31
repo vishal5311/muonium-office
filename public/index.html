@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muonium Intelligence — An Office to Walk Through</title>
+<meta name="description" content="Walk through the Muonium office in Chennai: in from Arcot Road, right into the Screening Studio, left into the Game Lab, then ask our host anything.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muonium Intelligence — An Office to Walk Through">
+<meta property="og:description" content="An AI creative and technology studio you can walk through. Scroll to enter.">
+<meta property="og:image" content="assets/cover.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1350">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/cover.jpg">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d0908}
+  #site{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:transparent;opacity:0;transition:opacity 1.2s ease;z-index:1}
+  #poster{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:5}
+  #cover{position:fixed;inset:0;background:#0d0908 url(assets/cover.jpg) center/cover no-repeat;transition:opacity 1.2s ease;z-index:10}
+  #cover.off{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="cover" aria-hidden="true"></div>
+<img id="poster" src="assets/poster.jpg" alt="" hidden>
+<iframe id="site" title="Muonium Intelligence — An Office to Walk Through" src="office.html" allow="autoplay; fullscreen; accelerometer; gyroscope; clipboard-write" allowfullscreen></iframe>
+<script>
+  var f = document.getElementById('site'), c = document.getElementById('cover');
+  if (navigator.webdriver) {
+    // crawlers and automated browsers get the still; the cover sits above it, so it steps aside at once
+    document.getElementById('poster').hidden = false;
+    f.style.visibility = 'hidden';
+    c.classList.add('off');
+  }
+  f.style.opacity = 0;
+  f.addEventListener('load', function () {
+    try { f.focus(); } catch (e) {}
+    setTimeout(function () { f.style.transition = 'opacity 1.2s ease'; f.style.opacity = 1; c.classList.add('off'); }, 2500);
+  });
+</script>
+</body></html>

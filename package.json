@@ -1,0 +1,8 @@
+{
+  "name": "muonium-office",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "npx netlify-cli dev" },
+  "engines": { "node": ">=20" }
+}
